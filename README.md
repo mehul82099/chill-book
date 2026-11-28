@@ -93,10 +93,11 @@ wrote readings.csv
 Readings for a unit are sorted by timestamp (ties keep log order). A breach
 excursion is a maximal run of consecutive out-of-range readings. The run ends
 at the first later in-range reading, whose timestamp also gives the
-resolution time and the excursion duration; without one the excursion is
-reported as ongoing. Excursion duration is first-out-of-range reading to
-first-in-range-after reading, so it overstates the true out-of-range window
-when readings are sparse - log more often for tighter bounds.
+resolution time and the excursion duration. The real drift could have
+started or ended anywhere between samples, so with sparse readings this
+duration is neither a proven upper nor a lower bound on the true
+out-of-range window - log more often for tighter bounds. Without a later
+in-range reading the excursion is reported as ongoing.
 
 Limits are inclusive: a reading exactly at `--min` or `--max` is in range.
 
